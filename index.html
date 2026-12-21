@@ -1130,10 +1130,11 @@ h2 .tag{font-size:.62rem;margin-left:14px}
       <div class="step"><i>3</i><h3>Cinque densità, quattro angoli</h3><p>5 densità × 4 angoli = 20 modelli.</p><ul class="dt"><li><b>Infill</b>5 · 10 · 15 · 20 · 25 %</li><li><b>Angoli</b>0° · 11,25° · 22,5° · 45°</li><li><b>Passo</b>19,75 · 9,74 · 6,41 · 4,74 · 3,73 mm</li></ul></div>
       <div class="step"><i>4</i><h3>Generazione ed esportazione</h3><p>Ogni variante è generata con le stesse regole ed esportata in STEP per Ansys.</p><ul class="dt"><li><b>CAD</b>Autodesk Fusion</li><li><b>Formato</b>STEP</li><li><b>File</b>20</li></ul></div>
     </div>
-        <div class="steps s3 vsteps2">
+    <div class="steps vsteps2">
       <div class="step"><i>5</i><h3>Materiale</h3><p>Il solido è in PLA, con le proprietà usate in Ansys.</p><ul class="dt"><li><b>Modulo E</b>2580 MPa</li><li><b>Poisson ν</b>0,3</li><li><b>Densità ρ</b>1,24 g/cm³</li></ul></div>
       <div class="step"><i>6</i><h3>Vincolo e carico</h3><p>Il lato corto sinistro è incastrato; una forza verticale agisce a metà del solido.</p><ul class="dt"><li><b>Vincolo</b>Fixed Support, lato sinistro</li><li><b>Forza</b>4,905 N verso il basso</li><li><b>Punto</b>(100; 25; 10) mm</li></ul></div>
       <div class="step"><i>7</i><h3>Obiettivo</h3><p>Trovare la variante con la maggiore rigidezza per unità di massa.</p><ul class="dt"><li><b>Rigidezza</b><span><i>K̃</i> = <i>F</i> / |<i>δ</i><sub>max</sub>|</span></li><li><b>Indice</b><span><i>I</i> = <i>K̃</i> / <i>m</i></span></li><li><b>Varianti</b>20 a parità di carico</li></ul></div>
+      <div class="step"><i>8</i><h3>Mesh con Gmsh</h3><p>Un test con il mesher di Ansys Student ha superato il limite di nodi: la mesh è generata con Gmsh.</p><ul class="dt"><li><b>Mesher</b>Gmsh</li><li><b>Elementi</b>tetraedri lineari, 7 mm</li><li><b>Import</b>file .inp in Ansys</li></ul></div>
     </div>
 <h3>Il modello 3D</h3>
     <div class="v3">
