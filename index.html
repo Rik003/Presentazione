@@ -895,6 +895,33 @@ h2 .tag{font-size:.62rem;margin-left:14px}
 .autoscroll-btn:hover{transform:scale(1.08);background:rgba(34,211,238,.15)}
 .autoscroll-btn .as-pause{display:none}.autoscroll-btn.run .as-play{display:none}.autoscroll-btn.run .as-pause{display:inline;font-size:12px;letter-spacing:-1px}
 
+/* confronto slicer */
+.cmp{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}
+.cmp-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s}
+.cmp-card:hover{transform:translateY(-3px);border-color:#34405a}
+.cmp-card h4{margin:0;font-size:1.05rem}
+.cmp-card p{margin:0;font-size:.86rem;line-height:1.45;color:var(--muted)}
+.cmp-card p b{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.cmp-pro b{color:#4ade80}
+.cmp-con b{color:#ff6b8a}
+.cmp-card.best{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--accent),var(--accent2)) border-box;border:1.5px solid transparent;box-shadow:0 8px 30px rgba(61,220,255,.12)}
+.cmp-card.best .cmp-pro{color:var(--text)}
+.cmp-card.best .cmp-con b{color:var(--accent)}
+.cmp-badge{position:absolute;top:-10px;right:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#07101a;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:99px}
+.cmp-note{margin-top:16px}
+@media(max-width:1100px){.cmp{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.cmp{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.cmp{grid-template-columns:1fr}}
+
+.cmp6{grid-template-columns:repeat(6,1fr)}
+.cmp6 .cmp-card{gap:8px}
+.cmp-key b{color:var(--accent)!important}
+.cmp-val{color:var(--text)!important;font-size:.88rem!important}
+.cmp6 .cmp-card.best h4{font-size:1.15rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:1100px){.cmp6{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.cmp6{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.cmp6{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -997,12 +1024,12 @@ h2 .tag{font-size:.62rem;margin-left:14px}
       <div>
         <h4>Parametri dello slicing</h4>
         <ul class="params">
-          <li><b>Altezza dello strato</b> spessore di ogni layer<span class="pv">Tipico 0,1–0,3 mm · minimo della stampante 0,05 mm</span></li>
-          <li><b>Riempimento (infill)</b> percentuale e schema interno<span class="pv">Nido d'ape già nel modello: 5 · 10 · 15 · 20 · 25 %</span></li>
-          <li><b>Pareti (perimetri)</b> numero di contorni esterni<span class="pv">Cornice 1 mm · pareti del nido d'ape 0,5 mm</span></li>
-          <li><b>Orientamento</b> come il pezzo è appoggiato sul piano<span class="pv todo">da inserire</span></li>
-          <li><b>Supporti</b> strutture per le parti a sbalzo<span class="pv todo">da inserire</span></li>
-          <li><b>Temperature e velocità</b> ugello, piano, avanzamento<span class="pv">PLA, esempio: ugello 210 °C · piano 60 °C · velocità massima stampante 120 mm/s</span></li>
+          <li><b>Altezza dello strato</b> spessore di ogni layer</li>
+          <li><b>Riempimento (infill)</b> percentuale e schema interno</li>
+          <li><b>Pareti (perimetri)</b> numero di contorni esterni</li>
+          <li><b>Orientamento</b> come il pezzo è appoggiato sul piano</li>
+          <li><b>Supporti</b> strutture per le parti a sbalzo</li>
+          <li><b>Temperature e velocità</b> ugello, piano, avanzamento</li>
         </ul>
       </div>
       <div>
@@ -1539,22 +1566,50 @@ MM_TO_CM = <span class="n">0.1</span>           <span class="c"># le API di Fusi
     <p class="sub">Come il modello diventa un oggetto fisico: lo slicer genera il G-code e la CreatBot D600 Pro lo stampa.</p>
 
     <div class="steps s3">
-      <div class="step"><i>1</i><h3>Dal CAD al G-code</h3><p>Il modello esportato da Fusion viene importato nello slicer, che lo taglia in strati e calcola il percorso dell'ugello. Il risultato è un file G-code, il formato letto dalla stampante.</p><ul class="dt"><li><b>Ingresso</b>STEP / STL</li><li><b>Uscita</b>G-code</li></ul></div>
+      <div class="step"><i>1</i><h3>Dal CAD al G-code</h3><p>Il modello esportato da Fusion viene importato nello slicer (OrcaSlicer), che lo taglia in strati e calcola il percorso dell'ugello. Il risultato è un file G-code, il formato letto dalla stampante.</p><ul class="dt"><li><b>Ingresso</b>STEP / STL</li><li><b>Uscita</b>G-code</li></ul></div>
       <div class="step"><i>2</i><h3>Cosa decide lo slicer</h3><p>Altezza degli strati, pareti, riempimento, temperature, velocità e supporti. Sono i parametri che determinano resistenza, tempo di stampa e qualità del pezzo.</p><ul class="dt"><li><b>Strati</b>altezza layer</li><li><b>Pareti</b>perimetri e infill</li><li><b>Processo</b>temperature e velocità</li></ul></div>
       <div class="step"><i>3</i><h3>Attenzione al nido d'ape</h3><p>Il nido d'ape è già disegnato nel modello: lo slicer lo deve stampare così com'è, senza aggiungere un proprio riempimento. Le pareti da 0,5 mm sono vicine alla larghezza di una singola linea di un ugello da 0,4 mm.</p><ul class="dt"><li><b>Parete</b>0,5 mm</li><li><b>Cornice</b>1 mm</li><li><b>Ugello</b>0,4 mm (di serie)</li></ul></div>
     </div>
 
-    <h3>Impostazioni di slicing usate</h3>
-    <table class="data mset">
-      <tr><th>Slicer</th><td class="ph">da inserire</td></tr>
-      <tr><th>Altezza del layer</th><td class="ph">da inserire</td></tr>
-      <tr><th>Ugello usato</th><td class="ph">da inserire</td></tr>
-      <tr><th>Temperatura ugello / piano</th><td class="ph">da inserire</td></tr>
-      <tr><th>Velocità di stampa</th><td class="ph">da inserire</td></tr>
-      <tr><th>Pareti / riempimento</th><td class="ph">da inserire</td></tr>
-      <tr><th>Supporti e adesione</th><td class="ph">da inserire</td></tr>
-      <tr><th>Tempo di stampa e massa</th><td class="ph">da inserire</td></tr>
-    </table>
+    <h3>Software di slicing</h3>
+    <div class="cmp cmp6">
+      <div class="cmp-card best"><p class="cmp-key"><b>Slicer</b></p><h4>OrcaSlicer</h4></div>
+      <div class="cmp-card"><p class="cmp-key"><b>Tipo</b></p><p class="cmp-val">software gratuito e open source, per Windows, macOS e Linux</p></div>
+      <div class="cmp-card"><p class="cmp-key"><b>Origine</b></p><p class="cmp-val">derivato da Bambu Studio, a sua volta basato su PrusaSlicer e Slic3r</p></div>
+      <div class="cmp-card"><p class="cmp-key"><b>Compatibilità</b></p><p class="cmp-val">stampanti FDM di molti produttori, anche con firmware Marlin e Klipper</p></div>
+      <div class="cmp-card"><p class="cmp-key"><b>Funzioni utili</b></p><p class="cmp-val">profili per materiale, anteprima strato per strato, supporti ad albero, test di calibrazione</p></div>
+      <div class="cmp-card"><p class="cmp-key"><b>Uscita</b></p><p class="cmp-val">file G-code</p></div>
+    </div>
+
+    <h3>Perché OrcaSlicer</h3>
+    <div class="cmp">
+      <div class="cmp-card">
+        <h4>Cura</h4>
+        <p class="cmp-pro"><b>Punto di forza</b>semplice e diffusissimo</p>
+        <p class="cmp-con"><b>Limite</b>meno strumenti di calibrazione integrati</p>
+      </div>
+      <div class="cmp-card">
+        <h4>PrusaSlicer</h4>
+        <p class="cmp-pro"><b>Punto di forza</b>molto affidabile e preciso</p>
+        <p class="cmp-con"><b>Limite</b>pensato soprattutto per le stampanti Prusa</p>
+      </div>
+      <div class="cmp-card">
+        <h4>Bambu Studio</h4>
+        <p class="cmp-pro"><b>Punto di forza</b>ottimo con le stampanti Bambu</p>
+        <p class="cmp-con"><b>Limite</b>meno adatto a macchine di altri produttori</p>
+      </div>
+      <div class="cmp-card">
+        <h4>Simplify3D</h4>
+        <p class="cmp-pro"><b>Punto di forza</b>controllo avanzato</p>
+        <p class="cmp-con"><b>Limite</b>a pagamento</p>
+      </div>
+      <div class="cmp-card best">
+        <span class="cmp-badge">Scelto</span><h4>OrcaSlicer</h4>
+        <p class="cmp-pro"><b>Punto di forza</b>gratuito, compatibile con molte stampanti, calibrazioni integrate e controllo fine di pareti e flussi</p>
+        <p class="cmp-con"><b>Nota</b>non è migliore in assoluto: dipende dalla stampante e dall'uso</p>
+      </div>
+    </div>
+    <p class="sub cmp-note">Per un pezzo con pareti da 0,5 mm, poter calibrare flusso e pareti nello slicer stesso è il vantaggio più utile.</p>
 
     <h3>CreatBot D600 Pro</h3>
     <div class="pkpi">
@@ -1699,14 +1754,26 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 // Voce di menu attiva
 const links = document.querySelectorAll('.nav nav a');
-const spy = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
-    }
-  });
-}, { rootMargin: '-45% 0px -50% 0px' });
-document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+const spySecs = [...document.querySelectorAll('main section[id]')];
+let spyBusy = false;
+function spyUpdate(){
+  spyBusy = false;
+  const line = window.innerHeight * 0.4;
+  let cur = null;
+  for (const sec of spySecs) {
+    const r = sec.getBoundingClientRect();
+    if (r.top <= line && r.bottom > line) cur = sec;   // la sezione che contiene la linea
+  }
+  if (!cur) { // linea in uno spazio tra sezioni: ultima sezione già superata
+    for (const sec of spySecs) if (sec.getBoundingClientRect().top <= line) cur = sec;
+  }
+  if (!cur) return;
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + cur.id));
+}
+function spyReq(){ if (!spyBusy) { spyBusy = true; requestAnimationFrame(spyUpdate); } }
+window.addEventListener('scroll', spyReq, { passive: true });
+window.addEventListener('resize', spyReq);
+spyUpdate();
 
 // Animazione "Dal modello al pezzo": CAD, STL, slicing, G-code, stampa
 (function(){
