@@ -2534,7 +2534,7 @@ document.querySelectorAll('.v3').forEach(initV3);
   var st=document.createElement('style');st.textContent='.autoscroll-pill{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);z-index:9999;padding:8px 16px;border-radius:999px;background:rgba(15,20,30,.92);border:1px solid #22d3ee;color:#22d3ee;font:12.5px/1.2 system-ui,sans-serif;letter-spacing:.02em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}\n.autoscroll-pill.show{opacity:1;transform:translate(-50%,0)}\n.autoscroll-btn{position:fixed;right:18px;bottom:76px;z-index:9999;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid #22d3ee;background:rgba(15,20,30,.92);color:#22d3ee;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .15s,background .15s}\n.autoscroll-btn:hover{transform:scale(1.08);background:rgba(34,211,238,.18)}\n.autoscroll-btn .as-pause{display:none;font-size:12px;letter-spacing:-1px}\n.autoscroll-btn.run .as-play{display:none}\n.autoscroll-btn.run .as-pause{display:inline}';document.head.appendChild(st);
   var pill=document.createElement('div');
   pill.className='autoscroll-pill';
-  pill.textContent='Scorrimento automatico · Spazio o clic = stop · ↑ ↓ velocità';
+  pill.textContent='Scorrimento automatico · Spazio o clic = stop · ↑ ↓ o tasti del puntatore = velocità';
   document.body.appendChild(pill);
   var btn=document.createElement('button');
   btn.type='button';btn.className='autoscroll-btn';btn.setAttribute('aria-label','Avvia o ferma lo scorrimento automatico');btn.title='Avvia / ferma lo scorrimento (barra spaziatrice)';
@@ -2571,8 +2571,8 @@ document.querySelectorAll('.v3').forEach(initV3);
       lastToggle=n;
       on?stop():start();
     }
-    else if(on&&e.key==='ArrowUp'){e.preventDefault();SPEED=Math.min(500,SPEED+25);}
-    else if(on&&e.key==='ArrowDown'){e.preventDefault();SPEED=Math.max(25,SPEED-25);}
+    else if(on&&(e.key==='ArrowUp'||e.key==='PageDown'||e.key==='ArrowRight')){e.preventDefault();e.stopPropagation();SPEED=Math.min(500,SPEED+25);}
+    else if(on&&(e.key==='ArrowDown'||e.key==='PageUp'||e.key==='ArrowLeft')){e.preventDefault();e.stopPropagation();SPEED=Math.max(25,SPEED-25);}
     else if(on&&e.key==='Escape')stop();
   }
   window.addEventListener('keydown',onkey,true);
