@@ -1019,6 +1019,54 @@ h2 .tag{font-size:.62rem;margin-left:14px}
 @media(max-width:900px){.cols-eq .concl{padding:0;gap:14px}.cols-eq .concl p{margin:0}}
 
 .mnav{display:none!important}
+
+/* spettro delle frequenze proprie */
+.mspec{margin:18px 0 0;padding:14px 18px 10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.mspec .lab{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.mspec svg{display:block;width:100%;height:auto;overflow:visible}
+.sp-ax{stroke:var(--muted);stroke-width:1.5}.sp-tk{stroke:var(--muted);stroke-width:1.5}
+.sp-tx{fill:var(--muted);font-size:14px}.sp-un{font-style:italic}
+.sp-l{cursor:pointer;outline:none;--c:var(--accent)}
+.sp-l.sp-z,.sp-leg .sp-z{--c:#a78bfa}.sp-l.sp-t,.sp-leg .sp-t{--c:#ff8a4c}.sp-leg .sp-y{--c:var(--accent)}
+.sp-hit{fill:transparent}
+.sp-st{stroke:var(--c);stroke-width:3;stroke-linecap:round;opacity:.75;transition:.2s}
+.sp-dt{fill:var(--card);stroke:var(--c);stroke-width:2.5;transition:.2s}
+.sp-n{fill:var(--text);font-size:15px;font-weight:700}
+.sp-f{fill:var(--muted);font-size:15px;font-weight:600;transition:.2s}
+.sp-l:hover .sp-st,.sp-l:focus-visible .sp-st{opacity:1}
+.sp-l.on .sp-st{opacity:1;stroke-width:5}
+.sp-l.on .sp-dt{fill:var(--c)}.sp-l.on .sp-n{fill:#06080c}.sp-l.on .sp-f{fill:var(--c)}
+.sp-leg{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:2px 0 0;padding:0;font-size:.82rem;color:var(--muted)}
+.sp-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px}
+@media(max-width:600px){.sp-f{font-size:19px}.sp-n{font-size:18px}.sp-tx{font-size:18px}}
+
+/* pulsante tema chiaro / notte */
+.themebtn{position:fixed;left:18px;bottom:18px;z-index:70;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px -10px rgba(0,0,0,.5);transition:border-color .2s,transform .2s}
+.themebtn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.themebtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.themebtn .ic-sun{display:none}
+html[data-theme="light"] .themebtn .ic-sun{display:block}
+html[data-theme="light"] .themebtn .ic-moon{display:none}
+html{transition:background-color .3s}
+
+/* ===== tema chiaro ===== */
+html[data-theme="light"]{--bg:#f3f6fb;--bg2:#e8edf5;--card:#ffffff;--line:#d3dae6;--text:#142033;--muted:#566377;--accent:#0a8fb0;--accent2:#6d4aff;--hot:#e0456b;color-scheme:light}
+html[data-theme="light"] body{background:var(--bg);color:var(--text)}
+html[data-theme="light"] header,html[data-theme="light"] #mainnav{background:rgba(255,255,255,.88)}
+html[data-theme="light"] .cover,html[data-theme="light"] .hero{background:radial-gradient(1200px 600px at 50% 0%,#dff3fb,#f3f6fb 70%)}
+html[data-theme="light"] .sp-n{fill:var(--text)}
+html[data-theme="light"] .sp-l.on .sp-n{fill:#fff}
+html[data-theme="light"] .leg .sy,html[data-theme="light"] .eqblock .eqex b{color:#7a5200}
+html[data-theme="light"] .leg li:not(.lt){background:rgba(10,143,176,.05)}
+html[data-theme="light"] .themebtn{box-shadow:0 8px 22px -12px rgba(20,32,51,.35)}
+
+html[data-theme="light"] .v3-bar select,html[data-theme="light"] .v3-bar button,html[data-theme="light"] .lcsel select{background:#fff;color:var(--text)}
+/* la schermata finale resta scura anche col tema chiaro */
+html[data-theme="light"] .thanks,html[data-theme="light"] .cover{--bg:#0b0e13;--bg2:#11151c;--card:#161b24;--line:#242b37;--text:#e8ecf2;--muted:#8b95a7;--accent:#3ddcff;color:var(--text)}
+html[data-theme="light"] .cover{background:#0b0e13}
+html[data-theme="light"] .thanks{background:radial-gradient(900px 500px at 50% 40%,#14202d,#0b0e13 70%)}
+
+.mview+.mspec{margin:-10px 0 30px}
 </style>
 </head>
 <body>
@@ -2612,7 +2660,21 @@ document.querySelectorAll('.v3').forEach(initV3);
     bar.style.width = ''; bar.style.animation = 'mprog ' + AUTO + 'ms linear forwards';
     tmr = setTimeout(() => show(cur + 1), AUTO);
   };
-  const showBase = show; show = function (i) { showBase(i); arm(); };
+  // Spettro delle frequenze proprie (righe) collegato al visualizzatore
+  const kind = m => /torsion/i.test(m.tipo || '') ? 't' : (/asse Z/i.test((m.tipo || '') + (m.asse || '')) ? 'z' : 'y');
+  const FMAX = 400, SX = f => 40 + f / FMAX * 920, AX = 128;
+  let sp = '<svg viewBox="0 0 1000 190" role="img" aria-label="Spettro delle frequenze proprie">';
+  for (let f = 0; f <= FMAX; f += 50) sp += '<line class="sp-tk" x1="' + SX(f) + '" y1="' + AX + '" x2="' + SX(f) + '" y2="' + (AX + 7) + '"/><text class="sp-tx" x="' + SX(f) + '" y="' + (AX + 26) + '" text-anchor="middle">' + f + '</text>';
+  sp += '<line class="sp-ax" x1="30" y1="' + AX + '" x2="970" y2="' + AX + '"/><text class="sp-tx sp-un" x="970" y="' + (AX - 10) + '" text-anchor="end">f [Hz]</text>';
+  MODI.forEach((m, i) => { if (m.f == null) return; const x = SX(m.f), k = kind(m);
+    sp += '<g class="sp-l sp-' + k + '" data-i="' + i + '" tabindex="0" role="button" aria-label="Modo ' + (i + 1) + ', ' + fmt(m.f, 1) + ' Hz"><rect class="sp-hit" x="' + (x - 22) + '" y="14" width="44" height="' + (AX - 14) + '"/><line class="sp-st" x1="' + x + '" y1="' + AX + '" x2="' + x + '" y2="52"/><circle class="sp-dt" cx="' + x + '" cy="44" r="14"/><text class="sp-n" x="' + x + '" y="50" text-anchor="middle">' + (i + 1) + '</text><text class="sp-f" x="' + x + '" y="20" text-anchor="middle">' + fmt(m.f, 1) + '</text></g>'; });
+  sp += '</svg><ul class="sp-leg"><li class="sp-y"><i></i>flessione lungo Y</li><li class="sp-z"><i></i>flessione lungo Z</li><li class="sp-t"><i></i>torsione</li></ul>';
+  view.insertAdjacentHTML('afterend', '<div class="mspec"><span class="lab">Spettro delle frequenze proprie</span>' + sp + '</div>');
+  const specEl = view.nextElementSibling;
+  const markSpec = () => specEl.querySelectorAll('.sp-l').forEach(g => g.classList.toggle('on', +g.dataset.i === cur));
+  specEl.addEventListener('click', e => { const g = e.target.closest('.sp-l'); if (g) show(+g.dataset.i); });
+  specEl.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.sp-l')) { e.preventDefault(); e.stopPropagation(); show(+e.target.closest('.sp-l').dataset.i); } });
+  const showBase = show; show = function (i) { showBase(i); markSpec(); arm(); };
   new IntersectionObserver(es => { vis = es[0].isIntersecting; arm(); }, { threshold: 0.3 }).observe(view);
   if (window.matchMedia && matchMedia('(hover: hover)').matches) {
     view.addEventListener('mouseenter', () => { hov = true; arm(); });
@@ -2799,6 +2861,23 @@ document.querySelectorAll('.v3').forEach(initV3);
   const toggle = () => { paused = !paused; if (!paused) { last = 0; kick(); } };
   fig.addEventListener('click', toggle);
   fig.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggle(); } });
+})();
+
+
+/* Tema chiaro / notte (ricorda la scelta) */
+(function(){
+  var root=document.documentElement,KEY='hexacore-theme';
+  function get(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+  function set(v){try{localStorage.setItem(KEY,v);}catch(e){}}
+  function apply(t){if(t==='light')root.setAttribute('data-theme','light');else root.removeAttribute('data-theme');
+    var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f4f6fa':'#0b0e13');
+    window.dispatchEvent(new Event('themechange'));}
+  apply(get());
+  var b=document.createElement('button');b.type='button';b.className='themebtn';
+  b.setAttribute('aria-label','Cambia tema: chiaro o notte');b.title='Tema chiaro / notte';
+  b.innerHTML='<svg class="ic-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>';
+  b.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='light'?'dark':'light';set(n);apply(n);b.blur();});
+  document.body.appendChild(b);
 })();
 </script>
 <script>
