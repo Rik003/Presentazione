@@ -1052,7 +1052,8 @@ html{transition:background-color .3s}
 /* ===== tema chiaro ===== */
 html[data-theme="light"]{--bg:#f3f6fb;--bg2:#e8edf5;--card:#ffffff;--line:#d3dae6;--text:#142033;--muted:#566377;--accent:#0a8fb0;--accent2:#6d4aff;--hot:#e0456b;color-scheme:light}
 html[data-theme="light"] body{background:var(--bg);color:var(--text)}
-html[data-theme="light"] header,html[data-theme="light"] #mainnav{background:rgba(255,255,255,.88)}
+html[data-theme="light"] header{background:rgba(255,255,255,.9)}
+html[data-theme="light"] #mainnav{background:transparent}
 html[data-theme="light"] .cover,html[data-theme="light"] .hero{background:radial-gradient(1200px 600px at 50% 0%,#dff3fb,#f3f6fb 70%)}
 html[data-theme="light"] .sp-n{fill:var(--text)}
 html[data-theme="light"] .sp-l.on .sp-n{fill:#fff}
@@ -1061,12 +1062,33 @@ html[data-theme="light"] .leg li:not(.lt){background:rgba(10,143,176,.05)}
 html[data-theme="light"] .themebtn{box-shadow:0 8px 22px -12px rgba(20,32,51,.35)}
 
 html[data-theme="light"] .v3-bar select,html[data-theme="light"] .v3-bar button,html[data-theme="light"] .lcsel select{background:#fff;color:var(--text)}
-/* la schermata finale resta scura anche col tema chiaro */
-html[data-theme="light"] .thanks,html[data-theme="light"] .cover{--bg:#0b0e13;--bg2:#11151c;--card:#161b24;--line:#242b37;--text:#e8ecf2;--muted:#8b95a7;--accent:#3ddcff;color:var(--text)}
-html[data-theme="light"] .cover{background:#0b0e13}
-html[data-theme="light"] .thanks{background:radial-gradient(900px 500px at 50% 40%,#14202d,#0b0e13 70%)}
 
-.mview+.mspec{margin:-10px 0 30px}
+/* tema chiaro: niente parti nere */
+html[data-theme="light"] .code,html[data-theme="light"] .srcbox{background:#f4f7fb}
+html[data-theme="light"] .srcbox{box-shadow:0 20px 50px -35px rgba(20,32,51,.35)}
+html[data-theme="light"] .srcbox .code code{color:#1c2b3d}
+html[data-theme="light"] .srcbox .code .k{color:#7b3fc4}
+html[data-theme="light"] .srcbox .code .s{color:#1f7a3a}
+html[data-theme="light"] .srcbox .code .n{color:#b15a00}
+html[data-theme="light"] .srcbox .code .c{color:#7a8798}
+html[data-theme="light"] .srcbox .code .f{color:#0a7da3}
+html[data-theme="light"] .code code{color:#0a6f8c}
+html[data-theme="light"] .v3{background:radial-gradient(ellipse at 50% 40%,#ffffff,#e4ebf4)}
+html[data-theme="light"] .v3 canvas{filter:invert(1) hue-rotate(180deg) brightness(.97)}
+html[data-theme="light"] .gm-fig img,html[data-theme="light"] .pfig img,html[data-theme="light"] .slanim canvas{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="light"] .slanim .sl-hud{color:#7a5200}
+html[data-theme="light"] .vcell svg .vf{filter:none}
+html[data-theme="light"] .slot{background:#fff}
+html[data-theme="light"] .thanks{background:radial-gradient(900px 500px at 50% 40%,#e6f1fa,#f3f6fb 70%)}
+html[data-theme="light"] .cover .cv-t,html[data-theme="light"] .cover{color:var(--text)}
+html[data-theme="light"] .vh{fill:#e1eaf4}
+html[data-theme="light"] .vf,html[data-theme="light"] .mdl-svg .vf{fill:#7fb6cc}
+html[data-theme="light"] .vcell.gold .vf{fill:#e6b840}
+html[data-theme="light"] .v3.fx .v3-bar{background:rgba(255,255,255,.78);border-color:rgba(20,32,51,.15)}
+html[data-theme="light"] .v3-bar button{border-color:var(--line)}
+html[data-theme="light"] .slot figcaption{background:linear-gradient(transparent,rgba(255,255,255,.92) 55%);color:var(--text)}
+html[data-theme="light"] .pfig figcaption{background:none}
+html[data-theme="light"] .srcbox .code .m,html[data-theme="light"] .srcbox .code .y{color:#a86a00}
 </style>
 </head>
 <body>
