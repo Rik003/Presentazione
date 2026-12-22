@@ -1017,6 +1017,8 @@ h2 .tag{font-size:.62rem;margin-left:14px}
 .cols-eq .concl{display:flex;flex-direction:column;justify-content:space-between;padding:0;gap:18px;font-size:1.06rem;line-height:1.7}
 .cols-eq .concl p{margin:0}
 @media(max-width:900px){.cols-eq .concl{padding:0;gap:14px}.cols-eq .concl p{margin:0}}
+
+.mnav{display:none!important}
 </style>
 </head>
 <body>
@@ -1638,14 +1640,12 @@ MM_TO_CM = <span class="n">0.1</span>           <span class="c"># le API di Fusi
   <!-- ANALISI MODALE -->
   <section id="modale" class="block reveal">
     <h2><span>09</span> Analisi modale <em class="tag dn">Dinamica</em></h2>
-    <p class="sub">Frequenze proprie e modi di vibrare del solido. Scorri i sei modi con le frecce, con la tastiera o toccando le schede.</p>
+    <p class="sub">Frequenze proprie e modi di vibrare del solido. Scorri i sei modi con la tastiera, strisciando o toccando le schede.</p>
 
     <div class="mgrid" id="mgrid" role="tablist" aria-label="Modi di vibrare"></div>
 
     <div class="mview" id="mview" tabindex="0" aria-label="Visualizzatore dei modi: usa le frecce per cambiare modo">
-      <button type="button" class="mnav prev" id="mPrev" aria-label="Modo precedente">&#8249;</button>
       <figure class="slot mslot" id="mSlot" data-label="Deformata modo 1"><video id="mImg" muted loop playsinline autoplay></video><figcaption id="mCap">Modo 1</figcaption></figure>
-      <button type="button" class="mnav next" id="mNext" aria-label="Modo successivo">&#8250;</button>
       <div class="minfo">
         <span class="mcnt" id="mCnt">Modo 1 di 6</span>
         <div class="mfreq"><b id="mF">—</b><span>Hz</span></div>
@@ -2598,8 +2598,6 @@ document.querySelectorAll('.v3').forEach(initV3);
   img.addEventListener('loadeddata', () => slot.classList.remove('empty'));
   grid.addEventListener('click', e => { const b = e.target.closest('.mc'); if (b) { show(+b.dataset.i); view.focus({ preventScroll: true }); } });
   document.getElementById('mtbody').addEventListener('click', e => { const r = e.target.closest('tr'); if (r) show(+r.dataset.i); });
-  document.getElementById('mPrev').addEventListener('click', () => show(cur - 1));
-  document.getElementById('mNext').addEventListener('click', () => show(cur + 1));
   view.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); } else if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); } });
   let sx = null; view.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
   view.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); });
