@@ -1005,6 +1005,11 @@ h2 .tag{font-size:.62rem;margin-left:14px}
 .pfig{max-width:1100px;aspect-ratio:auto;display:flex;flex-direction:column}
 .pfig img{height:auto;object-fit:contain}
 .pfig figcaption{position:static;background:none;padding:12px 18px 14px;color:var(--muted);text-align:center}
+
+/* barra del cambio automatico dei modi */
+.mprog{height:3px;border-radius:2px;background:rgba(255,255,255,.07);margin:10px 0 0;overflow:hidden}
+.mprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#8b5cf6);border-radius:2px}
+@keyframes mprog{from{width:0}to{width:100%}}
 </style>
 </head>
 <body>
@@ -2589,6 +2594,23 @@ document.querySelectorAll('.v3').forEach(initV3);
   view.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); } else if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); } });
   let sx = null; view.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
   view.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); });
+  // Cambio automatico del modo ogni 7 secondi (si ferma col mouse sopra o fuori schermo)
+  const AUTO = 7000, reduceM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  grid.insertAdjacentHTML('afterend', '<div class="mprog" aria-hidden="true"><i></i></div>');
+  const bar = grid.nextElementSibling.firstElementChild;
+  let tmr = 0, vis = false, hov = false;
+  const arm = () => {
+    clearTimeout(tmr); bar.style.animation = 'none'; void bar.offsetWidth;
+    if (!vis || hov || reduceM) { bar.style.width = '0'; return; }
+    bar.style.width = ''; bar.style.animation = 'mprog ' + AUTO + 'ms linear forwards';
+    tmr = setTimeout(() => show(cur + 1), AUTO);
+  };
+  const showBase = show; show = function (i) { showBase(i); arm(); };
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; arm(); }, { threshold: 0.3 }).observe(view);
+  if (window.matchMedia && matchMedia('(hover: hover)').matches) {
+    view.addEventListener('mouseenter', () => { hov = true; arm(); });
+    view.addEventListener('mouseleave', () => { hov = false; arm(); });
+  }
   show(0);
 })();
 
