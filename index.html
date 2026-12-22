@@ -1010,6 +1010,13 @@ h2 .tag{font-size:.62rem;margin-left:14px}
 .mprog{height:3px;border-radius:2px;background:rgba(255,255,255,.07);margin:10px 0 0;overflow:hidden}
 .mprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#8b5cf6);border-radius:2px}
 @keyframes mprog{from{width:0}to{width:100%}}
+
+/* conclusioni: testo e card allineati in alto e in basso */
+.cols-eq{align-items:stretch}
+.cols-eq .facts{margin:0}
+.cols-eq .concl{display:flex;flex-direction:column;justify-content:space-between;padding:0;gap:18px;font-size:1.06rem;line-height:1.7}
+.cols-eq .concl p{margin:0}
+@media(max-width:900px){.cols-eq .concl{padding:0;gap:14px}.cols-eq .concl p{margin:0}}
 </style>
 </head>
 <body>
@@ -1753,7 +1760,7 @@ MM_TO_CM = <span class="n">0.1</span>           <span class="c"># le API di Fusi
   <!-- CONCLUSIONI -->
   <section id="conclusioni" class="block reveal">
     <h2><span>11</span> Conclusioni</h2>
-    <div class="cols">
+    <div class="cols cols-eq">
       <div class="concl">
         <p>Tra le 20 varianti il provino migliore è quello con <b>infill del 5 % e angolo di 22,5°</b>: massa 0,02413 kg, spostamento massimo 2,492 · 10<sup>-4</sup> m sotto il carico di 4,905 N, pseudo-rigidezza <i>K̃</i> = 19&#8239;683 N/m e indice di performance <i>I</i> = 815&#8239;706 1/s². I primi cinque posti sono quattro provini al 5 % e uno al 10 %.</p>
         <p>Aumentando l'infill il solido diventa più rigido, ma meno di quanto cresca la massa: da 5 % a 25 % la massa sale di circa 2,9 volte, la pseudo-rigidezza di circa 2,4 volte, e quindi <i>I</i> diminuisce. L'angolo del reticolo conta poco: a parità di infill l'indice cambia di pochi punti percentuali (circa il 2 % al 5 %).</p>
@@ -2294,9 +2301,11 @@ document.querySelectorAll('.v3').forEach(initV3);
   const b=document.querySelector('.totop'); if(!b) return;
   function upd(){
     const y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
-    b.classList.toggle('show',y>80);
-    b.classList.toggle('end',max>0&&y>=max-120);
+    b.classList.toggle('show',y>80&&!inEnd);
   }
+  // nella schermata finale "Grazie" il pulsante sparisce (c'è già "Rivedi dall'inizio")
+  let inEnd=false; const gz=document.getElementById('grazie');
+  if(gz&&'IntersectionObserver' in window) new IntersectionObserver(es=>{inEnd=es[0].isIntersecting;upd();},{threshold:0.35}).observe(gz);
   addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
 })();
 
